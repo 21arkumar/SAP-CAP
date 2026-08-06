@@ -1,0 +1,6 @@
+salesOrder_ID;item;material;quantity
+1;1;MAT01;100
+1;2;MAT02;120
+2;1;MAT01;50
+3;1;MAT03;150
+3;2;MAT01;150

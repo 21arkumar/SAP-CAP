@@ -1,0 +1,169 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "airlines",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.30.0",
+      "toolsId": "02919d86-471b-461b-8fc6-0a7d7c206d86"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/airline/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.150.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "airlines.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "AircraftList",
+          "target": "AircraftList"
+        },
+        {
+          "pattern": "Aircraft({key}):?query:",
+          "name": "AircraftObjectPage",
+          "target": "AircraftObjectPage"
+        },
+        {
+          "pattern": "Aircraft({key})/flights({key2}):?query:",
+          "name": "FlightsObjectPage",
+          "target": "FlightsObjectPage"
+        }
+      ],
+      "targets": {
+        "AircraftList": {
+          "type": "Component",
+          "id": "AircraftList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Aircraft",
+              "variantManagement": "Page",
+              "navigation": {
+                "Aircraft": {
+                  "detail": {
+                    "route": "AircraftObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "AircraftObjectPage": {
+          "type": "Component",
+          "id": "AircraftObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/Aircraft",
+              "navigation": {
+                "flights": {
+                  "detail": {
+                    "route": "FlightsObjectPage"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "FlightsObjectPage": {
+          "type": "Component",
+          "id": "FlightsObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/Aircraft/flights"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  },
+  "sap.fe": {
+    "app": {
+      "enableLazyLoading": true
+    }
+  }
+}

@@ -1,0 +1,22 @@
+###move user to another project
+POST http://localhost:4004/project/moveUserToAnotherProject
+Content-Type: application/json
+
+{
+  "userid": '2000',
+  "projectid": 5
+}
+
+###Get Books
+GET http://localhost:4004/browse/Books
+
+###Add Books
+POST http://localhost:4004/browse/Books
+Content-Type: application/json
+
+{
+    "ID" : 99,
+    "title" : "testbook",
+    "stock" : 34,
+    "status" : "B"
+}

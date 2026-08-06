@@ -1,0 +1,18 @@
+###
+GET http://localhost:4004/odata/v4/project/$metadata
+
+###
+GET http://localhost:4004/odata/v4/project/Users(2000)
+
+###
+POST http://localhost:4004/odata/v4/project/Users
+Content-Type: application/json
+
+{
+  "id": 2001,
+  "name": "John Doe",
+  "email": "john.doe@example.com",
+  "phone": "123-456-7890",
+  "gender": "Male"
+}
+
